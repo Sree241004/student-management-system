@@ -42,6 +42,15 @@ To prepare and configure the development environment required for building the S
 - Configured Git user identity.
 - Created and linked the remote GitHub repository.
 
+### Technical Challenges and Resolutions
+
+| Challenge                          | Resolution                           |
+|------------------------------------|--------------------------------------|
+| Java unavailable in terminal       | Configured JAVA_HOME and PATH        |
+| Maven unavailable through terminal | Selected Eclipse embedded Maven      |
+| SSH hostname resolution failure    | Corrected SSH configuration filename |
+
+
 ### Concepts Learned
 
 - Development environment configuration
@@ -57,7 +66,7 @@ To prepare and configure the development environment required for building the S
 
 - Angular application execution
 - Maven build and Spring compatibility
-- First GitHub push
+
 
 ### Upcoming Development Plan
 
