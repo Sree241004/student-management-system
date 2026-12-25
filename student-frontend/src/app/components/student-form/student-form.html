@@ -1,0 +1,141 @@
+<section class="form-container">
+
+  <h2>Add Student</h2>
+  <p>Enter the student details below.</p>
+
+  @if (successMessage) {
+    <div class="success-message" role="status">
+      {{ successMessage }}
+    </div>
+  }
+
+  <form
+    #studentForm="ngForm"
+    (ngSubmit)="addStudent(studentForm)">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          [(ngModel)]="student.fullName"
+          #fullName="ngModel"
+          placeholder="Enter full name"
+          required
+          minlength="3"
+        />
+
+        @if ((fullName.dirty || fullName.touched)
+          && !validName) {
+          <small class="error">
+            Name must contain at least 3 characters.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="student.email"
+          #email="ngModel"
+          placeholder="Enter email address"
+          required
+          email
+        />
+
+        @if ((email.dirty || email.touched)
+          && email.invalid) {
+          <small class="error">
+            Enter a valid email address.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course</label>
+
+        <select
+          id="course"
+          name="course"
+          [(ngModel)]="student.course"
+          #course="ngModel"
+          required>
+
+          <option value="" disabled>
+            Select a course
+          </option>
+
+          @for (item of courses; track item) {
+            <option [value]="item">
+              {{ item }}
+            </option>
+          }
+
+        </select>
+
+        @if ((course.dirty || course.touched)
+          && !validCourse) {
+          <small class="error">
+            Please select a course.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+
+        <input
+          id="age"
+          type="number"
+          name="age"
+          [(ngModel)]="student.age"
+          #age="ngModel"
+          placeholder="Enter age"
+          required
+          min="16"
+          max="100"
+          step="1"
+        />
+
+        @if ((age.dirty || age.touched)
+          && !validAge) {
+          <small class="error">
+            Age must be a whole number between 16 and 100.
+          </small>
+        }
+      </div>
+
+    </div>
+
+    <div class="buttons">
+
+      <button
+        type="submit"
+        class="add-btn"
+        [disabled]="studentForm.invalid ||
+          !validName ||
+          !validAge ||
+          !validCourse">
+        Add Student
+      </button>
+
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="resetForm(studentForm)">
+        Reset
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

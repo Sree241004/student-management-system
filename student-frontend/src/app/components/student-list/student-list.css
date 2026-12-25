@@ -1,0 +1,301 @@
+.student-list {
+  background: white;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #211b3506;
+  overflow-x: auto;
+}
+
+h2 {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin: 0 0 24px;
+}
+
+h3 {
+  color: var(--text);
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+}
+
+.result-count {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  background: #f5f3ff;
+  color: #5b21b6;
+  padding: 17px 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+td {
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border);
+  color: #4b455a;
+  vertical-align: middle;
+}
+
+td:nth-child(2) {
+  font-weight: 600;
+  color: var(--text);
+}
+
+tbody tr:hover {
+  background: #faf8ff;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: background 0.2s;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-right: 6px;
+  border-radius: 9px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+.clear-btn,
+.save-btn {
+  background: var(--primary);
+  color: white;
+  padding: 13px 20px;
+}
+
+.clear-btn:hover,
+.save-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.view-btn {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.view-btn:hover {
+  background: #ddd6fe;
+}
+
+.edit-btn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.edit-btn:hover {
+  background: #fde68a;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+.cancel-btn {
+  background: #f1eef6;
+  color: #625972;
+  padding: 12px 18px;
+}
+
+.cancel-btn:hover {
+  background: #e8e3f0;
+}
+
+.details-card,
+.edit-card {
+  margin-top: 28px;
+  background: #faf8ff;
+  border: 1px solid #e8e0f5;
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.details-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4b455a;
+}
+
+.details-card strong {
+  color: var(--text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+label::after {
+  content: ' *';
+  color: var(--primary);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid #ded8e8;
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+}
+
+select {
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+input.ng-invalid.ng-touched,
+input.ng-invalid.ng-dirty,
+select.ng-invalid.ng-touched,
+select.ng-invalid.ng-dirty {
+  border-color: var(--danger);
+  background: #fff7f7;
+}
+
+.success-message {
+  background: #ecfdf5;
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+  padding: 14px 16px;
+  border-radius: 9px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+button:disabled {
+  background: #b8afca;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+  .student-list {
+    padding: 18px;
+  }
+
+  .search-container {
+    flex-wrap: wrap;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-card,
+  .edit-card {
+    padding: 18px;
+  }
+
+}

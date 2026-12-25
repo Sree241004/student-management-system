@@ -1,0 +1,119 @@
+<section class="dashboard">
+
+  <div class="page-heading">
+    <h2>Dashboard</h2>
+    <p>Overview of your student administration workspace.</p>
+  </div>
+
+  <div class="welcome-banner">
+
+    <div class="welcome-content">
+
+      <span class="eyebrow">
+        STUDENT ADMINISTRATION
+      </span>
+
+      <h2>Welcome, Administrator!</h2>
+
+      <p>
+        Manage student records, organize courses
+        and monitor academic information in one place.
+      </p>
+
+      <a routerLink="/students" class="banner-btn">
+        Explore Students →
+      </a>
+
+    </div>
+
+    <div class="banner-decoration" aria-hidden="true">
+      🎓
+    </div>
+
+  </div>
+
+  <div class="dashboard-cards">
+
+    <div class="card">
+
+      <div class="card-icon purple">👥</div>
+
+      <h3>Total Students</h3>
+
+      <p>{{ totalStudents }}</p>
+
+      <span class="card-description">
+        Registered student records
+      </span>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon blue">📚</div>
+
+      <h3>Active Courses</h3>
+
+      <p>{{ totalCourses }}</p>
+
+      <span class="card-description">
+        Courses with enrolled students
+      </span>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon orange">📊</div>
+
+      <h3>Average Age</h3>
+
+      <p>{{ averageAge.toFixed(1) }}</p>
+
+      <span class="card-description">
+        Average student age
+      </span>
+
+    </div>
+
+  </div>
+
+  <div class="quick-actions">
+
+    <h3>Quick Actions</h3>
+
+    <p>Access frequently used features.</p>
+
+    <div class="action-grid">
+
+      <a routerLink="/add-student" class="action-card">
+
+        <div class="action-icon">＋</div>
+
+        <div>
+          <h4>Add Student</h4>
+          <p>Register a new student</p>
+        </div>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+      <a routerLink="/students" class="action-card">
+
+        <div class="action-icon">👥</div>
+
+        <div>
+          <h4>Manage Students</h4>
+          <p>View and update student records</p>
+        </div>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

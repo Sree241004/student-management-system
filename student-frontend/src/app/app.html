@@ -1,0 +1,104 @@
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <div class="brand-icon">🎓</div>
+
+      <div>
+        <h1>{{ title }}</h1>
+        <p>{{ subtitle }}</p>
+      </div>
+
+    </div>
+
+    <div class="menu-label">
+      WORKSPACE
+    </div>
+
+    <nav class="navigation" aria-label="Main navigation">
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+
+      </a>
+
+      <a
+        routerLink="/students"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <span class="nav-icon">👥</span>
+        <span>Students</span>
+
+      </a>
+
+      <a
+        routerLink="/add-student"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+
+        <span class="nav-icon">＋</span>
+        <span>Add Student</span>
+
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="profile">
+
+        <div class="avatar">A</div>
+
+        <div>
+          <h4>Administrator</h4>
+          <p>Student Affairs</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <div class="main-area">
+
+    <header class="topbar">
+
+      <div>
+        <span class="breadcrumb">
+          University / Student Administration
+        </span>
+      </div>
+
+      <div class="admin-label">
+        <span class="status-dot"></span>
+        Admin Workspace
+      </div>
+
+    </header>
+
+    <main class="main-content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+    <footer class="footer">
+
+      <p>
+        © 2026 EduSphere · Student Management System
+      </p>
+
+    </footer>
+
+  </div>
+
+</div>
