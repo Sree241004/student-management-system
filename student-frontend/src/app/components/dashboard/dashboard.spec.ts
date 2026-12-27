@@ -1,38 +1,102 @@
-import { Component } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
+
+import { Dashboard } from './dashboard';
 import { StudentService } from '../../services/student';
 
-@Component({
-  selector: 'app-dashboard',
-  imports: [],
-  templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css'
-})
-export class Dashboard {
+describe('Dashboard', () => {
 
-  constructor(private studentService: StudentService) {}
+  let fixture: ComponentFixture<Dashboard>;
+  let component: Dashboard;
+  let service: jasmine.SpyObj<StudentService>;
 
-  get totalStudents(): number {
-    return this.studentService.getStudents().length;
-  }
+  beforeEach(async () => {
 
-  get totalCourses(): number {
-    const students = this.studentService.getStudents();
-    const courses = students.map(student => student.course);
+    service = jasmine.createSpyObj('StudentService', [
+      'getDashboardStatistics',
+      'getStudents',
+      'getErrorMessage'
+    ]);
 
-    return new Set(courses).size;
-  }
+    service.getDashboardStatistics.and.returnValue(of({
+      totalStudents: 2,
+      totalCourses: 1,
+      averageAge: 21,
+      courseDistribution: {
+        'Computer Science': 2
+      },
+      ageDistribution: {
+        '16-19': 0,
+        '20-24': 2,
+        '25+': 0
+      }
+    }));
 
-  get averageAge(): number {
-    const students = this.studentService.getStudents();
+    service.getStudents.and.returnValue(of([
+      {
+        id: 1,
+        fullName: 'Ananya Sharma',
+        email: 'ananya@example.com',
+        course: 'Computer Science',
+        age: 21
+      }
+    ]));
 
-    if (students.length === 0) {
-      return 0;
-    }
+    await TestBed.configureTestingModule({
+      imports: [Dashboard],
+      providers: [
+        provideRouter([]),
+        {
+          provide: StudentService,
+          useValue: service
+        }
+      ]
+    }).compileComponents();
 
-    const totalAge = students.reduce(
-      (total, student) => total + student.age, 0
+    fixture = TestBed.createComponent(Dashboard);
+    component = fixture.componentInstance;
+
+    fixture.detectChanges();
+  });
+
+  it('should create the dashboard', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should load backend statistics', () => {
+    expect(component.statistics().totalStudents).toBe(2);
+  });
+
+  it('should calculate course percentages', () => {
+    expect(component.courseDistribution[0].percentage)
+      .toBe(100);
+  });
+
+  it('should display recent students', () => {
+    expect(component.recentStudents()[0].fullName)
+      .toBe('Ananya Sharma');
+  });
+
+  it('should calculate age distribution', () => {
+    expect(component.ageDistribution[1].count).toBe(2);
+  });
+
+  it('should handle API errors', () => {
+
+    service.getDashboardStatistics.and.returnValue(
+      throwError(() => new Error('Server unavailable'))
     );
 
-    return totalAge / students.length;
-  }
-}
+    service.getErrorMessage.and.returnValue(
+      'Cannot connect to server.'
+    );
+
+    component.loadDashboard();
+
+    expect(component.error())
+      .toBe('Cannot connect to server.');
+
+    expect(component.loading()).toBeFalse();
+  });
+});

@@ -1,68 +1,111 @@
-import { Injectable } from '@angular/core';
-import { Student } from '../models/student';
+import { Injectable, inject } from '@angular/core';
+
+import {
+  HttpClient,
+  HttpErrorResponse,
+  HttpParams
+} from '@angular/common/http';
+
+import { Observable } from 'rxjs';
+
+import {
+  Student,
+  StudentRequest,
+  DashboardResponse
+} from '../models/student';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StudentService {
 
-  private students: Student[] = [
-    {
-      id: 1,
-      fullName: 'Ananya Sharma',
-      email: 'ananya@example.com',
-      course: 'Computer Science',
-      age: 21
-    },
-    {
-      id: 2,
-      fullName: 'Rahul Kumar',
-      email: 'rahul@example.com',
-      course: 'Electronics',
-      age: 22
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl =
+    'http://localhost:8080/api/students';
+
+  getStudents(): Observable<Student[]> {
+    return this.http.get<Student[]>(this.apiUrl);
+  }
+
+  getStudentById(id: number): Observable<Student> {
+    return this.http.get<Student>(
+      `${this.apiUrl}/${id}`
+    );
+  }
+
+  addStudent(student: StudentRequest): Observable<Student> {
+    return this.http.post<Student>(
+      this.apiUrl,
+      student
+    );
+  }
+
+  updateStudent(
+    id: number,
+    student: StudentRequest
+  ): Observable<Student> {
+    return this.http.put<Student>(
+      `${this.apiUrl}/${id}`,
+      student
+    );
+  }
+
+  deleteStudent(id: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}`
+    );
+  }
+
+  searchStudents(keyword: string): Observable<Student[]> {
+    const params = new HttpParams()
+      .set('keyword', keyword.trim());
+
+    return this.http.get<Student[]>(
+      `${this.apiUrl}/search`,
+      { params }
+    );
+  }
+
+  getDashboardStatistics(): Observable<DashboardResponse> {
+    return this.http.get<DashboardResponse>(
+      `${this.apiUrl}/dashboard`
+    );
+  }
+
+  getErrorMessage(error: unknown): string {
+
+    if (!(error instanceof HttpErrorResponse)) {
+      return 'An unexpected error occurred.';
     }
-  ];
 
-  private nextId = 3;
-
-  getStudents(): Student[] {
-    return this.students;
-  }
-
-  getStudentById(id: number): Student | undefined {
-    return this.students.find(student => student.id === id);
-  }
-
-  addStudent(student: Student): void {
-    this.students.push({
-      ...student,
-      id: this.nextId++
-    });
-  }
-
-  updateStudent(student: Student): void {
-    const index = this.students.findIndex(
-      s => s.id === student.id
-    );
-
-    if (index !== -1) {
-      this.students[index] = student;
+    if (error.status === 0) {
+      return 'Cannot connect to the server. Please check whether the backend is running.';
     }
-  }
 
-  deleteStudent(id: number): void {
-    this.students = this.students.filter(
-      student => student.id !== id
-    );
-  }
+    const fieldErrors = error.error?.fieldErrors;
 
-  searchStudents(keyword: string): Student[] {
-    const search = keyword.trim().toLowerCase();
+    if (fieldErrors && typeof fieldErrors === 'object') {
+      const messages = Object.values(fieldErrors);
 
-    return this.students.filter(student =>
-      student.fullName.toLowerCase().includes(search) ||
-      student.email.toLowerCase().includes(search) ||
-      student.course.toLowerCase().includes(search)
-    );
+      if (messages.length > 0) {
+        return messages.join(' ');
+      }
+    }
+
+    if (typeof error.error?.message === 'string') {
+      return error.error.message;
+    }
+
+    switch (error.status) {
+      case 400:
+        return 'Please check the entered information.';
+      case 404:
+        return 'Student record not found.';
+      case 409:
+        return 'This record conflicts with an existing student.';
+      default:
+        return 'Something went wrong. Please try again.';
+    }
   }
 }

@@ -1,104 +1,158 @@
 <div class="app-layout">
 
-  <aside class="sidebar">
+  @if (menuOpen) {
+    <div class="mobile-overlay"
+         (click)="closeMenu()">
+    </div>
+  }
+
+  <aside class="sidebar"
+         [class.open]="menuOpen">
 
     <div class="brand">
-
-      <div class="brand-icon">🎓</div>
+      <div class="brand-icon">E</div>
 
       <div>
-        <h1>{{ title }}</h1>
-        <p>{{ subtitle }}</p>
+        <h1>EduSphere</h1>
+        <p>Academic Workspace</p>
       </div>
-
     </div>
 
-    <div class="menu-label">
-      WORKSPACE
-    </div>
+    <div class="nav-heading">WORKSPACE</div>
 
-    <nav class="navigation" aria-label="Main navigation">
+    <nav class="navigation">
 
-      <a
-        routerLink="/dashboard"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page">
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page"
+         (click)="closeMenu()">
 
-        <span class="nav-icon">▦</span>
-        <span>Dashboard</span>
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
 
+        Dashboard
       </a>
 
-      <a
-        routerLink="/students"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page">
+      <a routerLink="/students"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page"
+         (click)="closeMenu()">
 
-        <span class="nav-icon">👥</span>
-        <span>Students</span>
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+          <path d="M17 4a4 4 0 0 1 0 8"/>
+          <path d="M19 15a6 6 0 0 1 3 6"/>
+        </svg>
 
+        Student Directory
       </a>
 
-      <a
-        routerLink="/add-student"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page">
+      <a routerLink="/add-student"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page"
+         (click)="closeMenu()">
 
-        <span class="nav-icon">＋</span>
-        <span>Add Student</span>
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+          <path d="M19 8v8M15 12h8"/>
+        </svg>
 
+        Add Student
       </a>
 
     </nav>
 
     <div class="sidebar-bottom">
 
+      <div class="workspace-card">
+        <span class="workspace-label">EDUSPHERE</span>
+        <strong>Student Management</strong>
+        <p>Manage academic records in one place.</p>
+      </div>
+
       <div class="profile">
-
-        <div class="avatar">A</div>
-
+        <div class="avatar">AD</div>
         <div>
-          <h4>Administrator</h4>
-          <p>Student Affairs</p>
+          <strong>Administrator</strong>
+          <small>Academic workspace</small>
         </div>
-
       </div>
 
     </div>
 
   </aside>
 
-  <div class="main-area">
+  <div class="main-layout">
 
     <header class="topbar">
 
-      <div>
-        <span class="breadcrumb">
-          University / Student Administration
-        </span>
+      <div class="topbar-left">
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation"
+                [attr.aria-expanded]="menuOpen"
+                (click)="menuOpen = !menuOpen">
+          ☰
+        </button>
+
+        <div>
+          <strong>University Admin Portal</strong>
+          <small>Student Information System</small>
+        </div>
+
       </div>
 
-      <div class="admin-label">
-        <span class="status-dot"></span>
-        Admin Workspace
-      </div>
+      <span class="workspace-status">
+        Academic Management
+      </span>
 
     </header>
 
     <main class="main-content">
-
       <router-outlet></router-outlet>
-
     </main>
 
     <footer class="footer">
-
-      <p>
-        © 2026 EduSphere · Student Management System
-      </p>
-
+      © {{ currentYear }} EduSphere · Student Management System
     </footer>
 
   </div>
 
 </div>
+
+@if (notifications.notification(); as toast) {
+
+  <div class="toast"
+       [class.toast-error]="toast.type === 'error'"
+       [class.toast-info]="toast.type === 'info'"
+       role="status"
+       aria-live="polite">
+
+    <span class="toast-icon">
+      {{ toast.type === 'success' ? '✓' : '!' }}
+    </span>
+
+    <div>
+      <strong>
+        {{ toast.type === 'success' ? 'Success' :
+           toast.type === 'error' ? 'Error' : 'Information' }}
+      </strong>
+
+      <p>{{ toast.message }}</p>
+    </div>
+
+    <button type="button"
+            aria-label="Dismiss notification"
+            (click)="notifications.dismiss()">
+      ×
+    </button>
+
+  </div>
+}

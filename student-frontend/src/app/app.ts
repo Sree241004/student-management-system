@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
 import {
   RouterOutlet,
   RouterLink,
   RouterLinkActive
 } from '@angular/router';
+
+import { NotificationService } from './services/notification';
 
 @Component({
   selector: 'app-root',
@@ -17,8 +20,15 @@ import {
 })
 export class App {
 
-  title = 'EduSphere';
+  readonly title = 'EduSphere';
 
-  subtitle = 'University Admin Portal';
+  readonly notifications = inject(NotificationService);
 
+  readonly currentYear = new Date().getFullYear();
+
+  menuOpen = false;
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
 }

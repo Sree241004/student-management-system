@@ -123,8 +123,9 @@
         [disabled]="studentForm.invalid ||
           !validName ||
           !validAge ||
-          !validCourse">
-        Add Student
+          !validCourse ||
+          saving">
+        {{ saving ? 'Adding...' : 'Add Student' }}
       </button>
 
       <button

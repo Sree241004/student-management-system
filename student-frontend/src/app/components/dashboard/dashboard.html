@@ -1,119 +1,914 @@
-<section class="dashboard">
+<div class="dashboard-page">
 
-  <div class="page-heading">
-    <h2>Dashboard</h2>
-    <p>Overview of your student administration workspace.</p>
+  <!-- PAGE HEADER -->
+
+  <div class="page-header">
+
+    <div>
+      <div class="eyebrow">Academic Workspace</div>
+      <h2>Overview</h2>
+      <p>Your institution at a glance.</p>
+    </div>
+
+    <div class="header-actions">
+
+      @if (lastUpdated() && !error()) {
+        <span class="updated-label">
+          <span class="live-dot"></span>
+          Updated at {{ updatedTime }}
+        </span>
+      }
+
+      <button class="btn btn-secondary refresh-button"
+              type="button"
+              [disabled]="loading()"
+              (click)="loadDashboard()">
+
+        <svg viewBox="0 0 24 24"
+             [class.rotating]="loading()">
+
+          <path d="M20 7v5h-5"/>
+          <path d="M4 17v-5h5"/>
+          <path d="M6 8a7 7 0 0 1 12-2l2 6"/>
+          <path d="M18 16a7 7 0 0 1-12 2l-2-6"/>
+
+        </svg>
+
+        Refresh
+
+      </button>
+
+    </div>
+
   </div>
 
-  <div class="welcome-banner">
 
-    <div class="welcome-content">
+  <!-- WELCOME BANNER -->
 
-      <span class="eyebrow">
-        STUDENT ADMINISTRATION
-      </span>
+  <section class="welcome-banner">
 
-      <h2>Welcome, Administrator!</h2>
+    <div class="banner-content">
+
+      <div class="banner-label">
+        <span class="banner-dot"></span>
+        EDUSPHERE · ACADEMIC MANAGEMENT
+      </div>
+
+      <h2>{{ greeting() }}, Administrator.</h2>
 
       <p>
-        Manage student records, organize courses
-        and monitor academic information in one place.
+        Every student has a story.
+        Manage their academic journey from one beautiful workspace.
       </p>
 
-      <a routerLink="/students" class="banner-btn">
-        Explore Students →
-      </a>
+      <div class="banner-actions">
+
+        <a routerLink="/add-student"
+           class="banner-primary">
+
+          <span>+</span>
+          Register Student
+
+        </a>
+
+        <a routerLink="/students"
+           class="banner-secondary">
+
+          Explore Directory →
+
+        </a>
+
+      </div>
 
     </div>
 
-    <div class="banner-decoration" aria-hidden="true">
-      🎓
+    <div class="hero-art" aria-hidden="true">
+
+      <svg viewBox="0 0 300 240">
+
+        <circle cx="155" cy="120" r="106"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".12"/>
+
+        <circle cx="155" cy="120" r="82"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".16"/>
+
+        <circle cx="155" cy="120" r="58"
+                fill="#ffffff"
+                fill-opacity=".08"/>
+
+        <ellipse cx="155" cy="120"
+                 rx="130" ry="45"
+                 transform="rotate(-35 155 120)"
+                 fill="none"
+                 stroke="#c4b5fd"
+                 stroke-opacity=".7"
+                 stroke-width="1.5"/>
+
+        <ellipse cx="155" cy="120"
+                 rx="130" ry="45"
+                 transform="rotate(35 155 120)"
+                 fill="none"
+                 stroke="#c4b5fd"
+                 stroke-opacity=".4"/>
+
+        <circle cx="61" cy="55" r="8"
+                fill="#c4b5fd"/>
+
+        <circle cx="253" cy="177" r="11"
+                fill="#f9a8d4"/>
+
+        <circle cx="260" cy="67" r="5"
+                fill="#ffffff"/>
+
+        <circle cx="52" cy="177" r="4"
+                fill="#ffffff"/>
+
+        <path d="M96 110 L155 82 L214 110
+                 L155 138 Z"
+              fill="#ede9fe"/>
+
+        <path d="M116 122 V151
+                 Q155 178 194 151 V122
+                 L155 141 Z"
+              fill="#c4b5fd"/>
+
+        <path d="M213 110 V148"
+              stroke="#f9a8d4"
+              stroke-width="4"
+              stroke-linecap="round"/>
+
+        <circle cx="213" cy="151" r="5"
+                fill="#f9a8d4"/>
+
+      </svg>
+
     </div>
 
-  </div>
+  </section>
 
-  <div class="dashboard-cards">
 
-    <div class="card">
+  <!-- LOADING STATE -->
 
-      <div class="card-icon purple">👥</div>
+  @if (loading()) {
 
-      <h3>Total Students</h3>
+    <div class="skeleton-grid"
+         role="status"
+         aria-label="Loading dashboard">
 
-      <p>{{ totalStudents }}</p>
+      @for (item of [1, 2, 3]; track item) {
 
-      <span class="card-description">
-        Registered student records
-      </span>
+        <div class="panel skeleton-card">
 
-    </div>
+          <div class="skeleton skeleton-icon"></div>
+          <div class="skeleton skeleton-label"></div>
+          <div class="skeleton skeleton-number"></div>
 
-    <div class="card">
-
-      <div class="card-icon blue">📚</div>
-
-      <h3>Active Courses</h3>
-
-      <p>{{ totalCourses }}</p>
-
-      <span class="card-description">
-        Courses with enrolled students
-      </span>
-
-    </div>
-
-    <div class="card">
-
-      <div class="card-icon orange">📊</div>
-
-      <h3>Average Age</h3>
-
-      <p>{{ averageAge.toFixed(1) }}</p>
-
-      <span class="card-description">
-        Average student age
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="quick-actions">
-
-    <h3>Quick Actions</h3>
-
-    <p>Access frequently used features.</p>
-
-    <div class="action-grid">
-
-      <a routerLink="/add-student" class="action-card">
-
-        <div class="action-icon">＋</div>
-
-        <div>
-          <h4>Add Student</h4>
-          <p>Register a new student</p>
         </div>
 
-        <span class="arrow">→</span>
-
-      </a>
-
-      <a routerLink="/students" class="action-card">
-
-        <div class="action-icon">👥</div>
-
-        <div>
-          <h4>Manage Students</h4>
-          <p>View and update student records</p>
-        </div>
-
-        <span class="arrow">→</span>
-
-      </a>
+      }
 
     </div>
 
-  </div>
+    <div class="panel loading-state">
 
-</section>
+      <div class="spinner"></div>
+      Preparing your academic insights...
+
+    </div>
+
+  } @else if (error()) {
+
+    <!-- ERROR STATE -->
+
+    <section class="panel dashboard-error"
+             role="alert">
+
+      <div class="error-icon">!</div>
+
+      <h3>Unable to load dashboard</h3>
+
+      <p>{{ error() }}</p>
+
+      <button class="btn btn-primary"
+              (click)="loadDashboard()">
+
+        Try Again
+
+      </button>
+
+    </section>
+
+  } @else {
+
+
+    <!-- STATISTIC CARDS -->
+
+    <section class="stats-grid">
+
+      <article class="panel stat-card student-stat">
+
+        <div class="stat-top">
+
+          <div class="stat-icon purple">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+              <path d="M17 4a4 4 0 0 1 0 8"/>
+              <path d="M19 15a6 6 0 0 1 3 6"/>
+            </svg>
+
+          </div>
+
+          <span class="stat-tag">Enrollment</span>
+
+        </div>
+
+        <p>Total Students</p>
+
+        <strong class="stat-value">
+          {{ statistics().totalStudents }}
+        </strong>
+
+        <small>Registered student records</small>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+
+      <article class="panel stat-card course-stat">
+
+        <div class="stat-top">
+
+          <div class="stat-icon blue">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 6v15"/>
+              <path d="M3 4c4-1 7 0 9 2
+                       2-2 5-3 9-2v15
+                       c-4-1-7 0-9 2
+                       -2-2-5-3-9-2z"/>
+            </svg>
+
+          </div>
+
+          <span class="stat-tag">Academics</span>
+
+        </div>
+
+        <p>Active Courses</p>
+
+        <strong class="stat-value">
+          {{ statistics().totalCourses }}
+        </strong>
+
+        <small>Courses with enrolled students</small>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+
+      <article class="panel stat-card age-stat">
+
+        <div class="stat-top">
+
+          <div class="stat-icon pink">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+
+          </div>
+
+          <span class="stat-tag">Demographics</span>
+
+        </div>
+
+        <p>Average Age</p>
+
+        <strong class="stat-value">
+
+          {{ statistics().averageAge | number:'1.0-1' }}
+
+          <span class="stat-unit">yrs</span>
+
+        </strong>
+
+        <small>Across registered students</small>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ANALYTICS SECTION -->
+
+    <div class="analytics-heading">
+
+      <div>
+        <div class="eyebrow">Discover</div>
+        <h3>Academic Insights</h3>
+      </div>
+
+      <span class="analytics-caption">
+        Based on current database records
+      </span>
+
+    </div>
+
+    <section class="analytics-grid">
+
+
+      <!-- ENROLLMENT WHEEL -->
+
+      <article class="panel analytics-card">
+
+        <div class="chart-heading">
+
+          <div>
+            <h3>Enrollment Wheel</h3>
+            <p>Explore students across departments.</p>
+          </div>
+
+          <div class="chart-icon">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 3v5M21 12h-5"/>
+            </svg>
+
+          </div>
+
+        </div>
+
+        @if (courseSegments().length > 0) {
+
+          <div class="wheel-container">
+
+            <svg class="enrollment-wheel"
+                 viewBox="0 0 280 280"
+                 role="group"
+                 aria-label="Interactive course enrollment chart">
+
+              <circle cx="140"
+                      cy="140"
+                      r="100"
+                      fill="none"
+                      stroke="#f1edf8"
+                      stroke-width="34"/>
+
+              @for (segment of courseSegments();
+                    track segment.course) {
+
+                <circle class="wheel-segment"
+                        cx="140"
+                        cy="140"
+                        r="100"
+                        fill="none"
+                        [attr.stroke]="segment.color"
+                        [attr.stroke-width]="
+                          activeCourse() === segment.course ? 42 : 34
+                        "
+                        pathLength="100"
+                        [attr.stroke-dasharray]="
+                          segment.length + ' ' +
+                          (100 - segment.length)
+                        "
+                        [attr.stroke-dashoffset]="-segment.offset"
+                        [attr.opacity]="
+                          activeCourse() &&
+                          activeCourse() !== segment.course
+                            ? 0.3 : 1
+                        "
+                        transform="rotate(-90 140 140)"
+                        role="button"
+                        tabindex="0"
+                        [attr.aria-label]="
+                          segment.course + ': ' +
+                          segment.count + ' students'
+                        "
+                        [attr.aria-pressed]="
+                          activeCourse() === segment.course
+                        "
+                        (mouseenter)="selectCourse(segment.course)"
+                        (mouseleave)="selectCourse(null)"
+                        (focus)="selectCourse(segment.course)"
+                        (blur)="selectCourse(null)"
+                        (click)="toggleCourse(segment.course)"
+                        (keydown.enter)="selectCourse(segment.course)"
+                        (keydown.escape)="selectCourse(null)">
+
+                  <title>
+                    {{ segment.course }}:
+                    {{ segment.count }} students
+                    ({{ segment.percentage | number:'1.0-1' }}%)
+                  </title>
+
+                </circle>
+
+              }
+
+              <circle cx="140"
+                      cy="140"
+                      r="72"
+                      fill="#faf8ff"/>
+
+              <text x="140"
+                    y="118"
+                    text-anchor="middle"
+                    class="wheel-small-text">
+
+                {{ selectedCourse() ? 'ENROLLMENT' : 'TOTAL' }}
+
+              </text>
+
+              <text x="140"
+                    y="155"
+                    text-anchor="middle"
+                    class="wheel-number">
+
+                {{ selectedCourse()?.count ??
+                   statistics().totalStudents }}
+
+              </text>
+
+              <text x="140"
+                    y="177"
+                    text-anchor="middle"
+                    class="wheel-label">
+
+                Students
+
+              </text>
+
+            </svg>
+
+          </div>
+
+          <div class="wheel-selection"
+               aria-live="polite">
+
+            @if (selectedCourse(); as selected) {
+
+              <strong>{{ selected.course }}</strong>
+
+              <span>
+                {{ selected.percentage | number:'1.0-1' }}%
+                of total enrollment
+              </span>
+
+            } @else {
+
+              <strong>Course distribution</strong>
+
+              <span>
+                Hover or select a segment to explore
+              </span>
+
+            }
+
+          </div>
+
+          <div class="course-legend">
+
+            @for (segment of courseSegments();
+                  track segment.course) {
+
+              <button class="legend-item"
+                      type="button"
+                      [class.legend-active]="
+                        activeCourse() === segment.course
+                      "
+                      [attr.aria-pressed]="
+                        activeCourse() === segment.course
+                      "
+                      (mouseenter)="selectCourse(segment.course)"
+                      (mouseleave)="selectCourse(null)"
+                      (click)="toggleCourse(segment.course)">
+
+                <span class="legend-dot"
+                      [style.background]="segment.color">
+                </span>
+
+                <span class="legend-name">
+                  {{ segment.course }}
+                </span>
+
+                <strong>{{ segment.count }}</strong>
+
+              </button>
+
+            }
+
+          </div>
+
+        } @else {
+
+          <div class="chart-empty">
+
+            <div class="empty-wheel"></div>
+
+            <h4>No enrollment data</h4>
+
+            <p>
+              Register students to discover course insights.
+            </p>
+
+          </div>
+
+        }
+
+      </article>
+
+
+      <!-- DEMOGRAPHIC BUBBLES -->
+
+      <article class="panel analytics-card">
+
+        <div class="chart-heading">
+
+          <div>
+            <h3>Demographic Universe</h3>
+            <p>Discover your student age distribution.</p>
+          </div>
+
+          <div class="chart-icon pink-icon">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="8" cy="8" r="5"/>
+              <circle cx="17" cy="15" r="5"/>
+              <circle cx="6" cy="19" r="2"/>
+            </svg>
+
+          </div>
+
+        </div>
+
+        @if (statistics().totalStudents > 0) {
+
+          <div class="bubble-container">
+
+            <svg class="bubble-chart"
+                 viewBox="0 0 420 230"
+                 role="group"
+                 aria-label="Interactive age distribution bubbles">
+
+              <path d="M72 110 Q210 15 348 110"
+                    fill="none"
+                    stroke="#e9e1f5"
+                    stroke-width="1.5"
+                    stroke-dasharray="5 6"/>
+
+              <path d="M72 110 Q210 220 348 110"
+                    fill="none"
+                    stroke="#e9e1f5"
+                    stroke-width="1.5"
+                    stroke-dasharray="5 6"/>
+
+              <circle cx="140" cy="35" r="4"
+                      fill="#c4b5fd"/>
+
+              <circle cx="290" cy="177" r="5"
+                      fill="#f9a8d4"/>
+
+              <circle cx="25" cy="190" r="3"
+                      fill="#a78bfa"/>
+
+              @for (bubble of ageBubbles();
+                    track bubble.group) {
+
+                <g class="demographic-bubble"
+                   role="button"
+                   tabindex="0"
+                   [attr.aria-label]="
+                     bubble.label + ': ' +
+                     bubble.count + ' students'
+                   "
+                   [attr.aria-pressed]="
+                     activeAge() === bubble.group
+                   "
+                   [attr.opacity]="
+                     activeAge() &&
+                     activeAge() !== bubble.group
+                       ? 0.4 : 1
+                   "
+                   (mouseenter)="selectAge(bubble.group)"
+                   (mouseleave)="selectAge(null)"
+                   (focus)="selectAge(bubble.group)"
+                   (blur)="selectAge(null)"
+                   (click)="toggleAge(bubble.group)"
+                   (keydown.enter)="selectAge(bubble.group)"
+                   (keydown.escape)="selectAge(null)">
+
+                  <circle [attr.cx]="bubble.x"
+                          [attr.cy]="bubble.y"
+                          [attr.r]="bubble.radius + 6"
+                          [attr.stroke]="bubble.color"
+                          stroke-width="1.5"
+                          fill="none"/>
+
+                  <circle [attr.cx]="bubble.x"
+                          [attr.cy]="bubble.y"
+                          [attr.r]="bubble.radius"
+                          [attr.fill]="bubble.color"/>
+
+                  <text [attr.x]="bubble.x"
+                        [attr.y]="bubble.y + 7"
+                        [attr.fill]="bubble.textColor"
+                        text-anchor="middle"
+                        class="bubble-number">
+
+                    {{ bubble.count }}
+
+                  </text>
+
+                  <text [attr.x]="bubble.x"
+                        [attr.y]="bubble.y + bubble.radius + 25"
+                        text-anchor="middle"
+                        class="bubble-label">
+
+                    {{ bubble.label }}
+
+                  </text>
+
+                  <title>
+                    {{ bubble.label }}:
+                    {{ bubble.count }} students
+                    ({{ bubble.percentage }}%)
+                  </title>
+
+                </g>
+
+              }
+
+            </svg>
+
+          </div>
+
+          <div class="bubble-selection"
+               aria-live="polite">
+
+            @if (selectedAge(); as selected) {
+
+              <strong>{{ selected.label }}</strong>
+
+              <span>
+                {{ selected.count }} students ·
+                {{ selected.percentage }}% of enrollment
+              </span>
+
+            } @else {
+
+              <strong>Explore your demographics</strong>
+
+              <span>
+                Select a bubble to discover its population
+              </span>
+
+            }
+
+          </div>
+
+          <div class="demographic-details">
+
+            @for (bubble of ageBubbles();
+                  track bubble.group) {
+
+              <button class="demographic-item"
+                      type="button"
+                      [class.demographic-active]="
+                        activeAge() === bubble.group
+                      "
+                      [attr.aria-pressed]="
+                        activeAge() === bubble.group
+                      "
+                      (click)="toggleAge(bubble.group)">
+
+                <span class="demographic-dot"
+                      [style.background]="bubble.color">
+                </span>
+
+                <div>
+                  <strong>{{ bubble.percentage }}%</strong>
+                  <small>{{ bubble.label }}</small>
+                </div>
+
+              </button>
+
+            }
+
+          </div>
+
+          @if (largestAgeGroup(); as largest) {
+
+            <div class="insight-note">
+
+              <div class="insight-icon">✦</div>
+
+              <p>
+                <strong>{{ largest.label }}</strong>
+                is a largest age group, representing
+                {{ largest.percentage }}% of registered students.
+              </p>
+
+            </div>
+
+          }
+
+        } @else {
+
+          <div class="chart-empty">
+
+            <div class="empty-bubbles">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <h4>No demographic data</h4>
+
+            <p>
+              Student age insights will appear after registration.
+            </p>
+
+          </div>
+
+        }
+
+      </article>
+
+    </section>
+
+
+    <!-- ACADEMIC SPOTLIGHT -->
+
+    @if (mostPopularCourse(); as popular) {
+
+      <section class="spotlight-card">
+
+        <div class="spotlight-icon">✦</div>
+
+        <div class="spotlight-content">
+
+          <span>ACADEMIC SPOTLIGHT</span>
+
+          <h3>{{ popular.course }}</h3>
+
+          <p>
+            A leading course by enrollment with
+            {{ popular.count }}
+            {{ popular.count === 1 ? 'student' : 'students' }}.
+          </p>
+
+        </div>
+
+        <div class="spotlight-percentage">
+
+          <strong>
+            {{ popular.percentage | number:'1.0-1' }}%
+          </strong>
+
+          <small>of enrollment</small>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <!-- REGISTRATION TIMELINE -->
+
+    <section class="panel timeline-panel">
+
+      <div class="timeline-header">
+
+        <div>
+
+          <div class="eyebrow">Activity</div>
+
+          <h3>Registration Timeline</h3>
+
+          <p>
+            Latest registered students, ordered by student ID.
+          </p>
+
+        </div>
+
+        <a routerLink="/students"
+           class="btn btn-secondary">
+
+          View Directory →
+
+        </a>
+
+      </div>
+
+      @if (recentStudents().length > 0) {
+
+        <div class="timeline">
+
+          @for (student of recentStudents();
+                track student.id;
+                let index = $index) {
+
+            <article class="timeline-item">
+
+              <div class="timeline-marker"
+                   [class.latest-marker]="index === 0">
+
+                <span></span>
+
+              </div>
+
+              <div class="timeline-card">
+
+                <div class="timeline-avatar"
+                     [style.background]="avatarColor(index)">
+
+                  {{ initials(student.fullName) }}
+
+                </div>
+
+                <div class="timeline-student">
+
+                  <div class="timeline-name">
+
+                    <strong>{{ student.fullName }}</strong>
+
+                    @if (index === 0) {
+
+                      <span class="latest-tag">Latest</span>
+
+                    }
+
+                  </div>
+
+                  <small>{{ student.email }}</small>
+
+                  <div class="timeline-meta">
+
+                    <span>Student #{{ student.id }}</span>
+
+                    <span class="meta-dot"></span>
+
+                    <span>{{ student.age }} years</span>
+
+                  </div>
+
+                </div>
+
+                <div class="timeline-course">
+
+                  <span class="course-pill">
+                    {{ student.course }}
+                  </span>
+
+                  <small>Registered record</small>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <div class="empty-state">
+
+          <div class="empty-student-icon">+</div>
+
+          <h3>Your academic journey starts here</h3>
+
+          <p>Register your first student to populate the timeline.</p>
+
+          <a routerLink="/add-student"
+             class="btn btn-primary">
+
+            Register First Student
+
+          </a>
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</div>

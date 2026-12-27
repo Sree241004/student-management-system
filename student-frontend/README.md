@@ -57,3 +57,32 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+## Day 3 – Spring Boot and Full-Stack Integration
+
+**Date:** 27 December 2026
+
+### Tasks Completed
+
+- Developed the Spring Boot backend using a layered architecture.
+- Integrated PostgreSQL with Spring Data JPA and Hibernate.
+- Implemented REST APIs for student CRUD operations.
+- Implemented DTOs, entity mapping and custom exceptions.
+- Added global exception handling and backend validation.
+- Implemented duplicate email prevention.
+- Configured CORS for Angular integration.
+- Tested REST API endpoints using Postman.
+- Integrated Angular with Spring Boot using HttpClient.
+- Enhanced the frontend with a responsive purple-themed UI.
+- Developed an interactive enrollment wheel and demographic bubbles.
+- Implemented a registration timeline and academic spotlight.
+- Added loading indicators, error handling and notifications.
+- Verified student records in PostgreSQL using pgAdmin.
+- Configured environment-based database credentials.
+- Performed Angular unit testing and production build verification.
+- Completed Maven build verification.
+
+### Outcome
+
+EduSphere is now a full-stack student management application with persistent database storage, interactive academic analytics, REST API integration and a responsive user interface.

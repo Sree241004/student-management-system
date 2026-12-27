@@ -1,160 +1,253 @@
 import { TestBed } from '@angular/core/testing';
+
+import {
+  provideHttpClient,
+  HttpErrorResponse
+} from '@angular/common/http';
+
+import {
+  provideHttpClientTesting,
+  HttpTestingController
+} from '@angular/common/http/testing';
+
 import { StudentService } from './student';
-import { Student } from '../models/student';
+
+import {
+  Student,
+  StudentRequest,
+  DashboardResponse
+} from '../models/student';
 
 describe('StudentService', () => {
 
   let service: StudentService;
+  let http: HttpTestingController;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(StudentService);
-  });
+  const api = 'http://localhost:8080/api/students';
 
-  const testStudent: Student = {
-    id: 0,
-    fullName: 'Sneha Reddy',
-    email: 'sneha@example.com',
-    course: 'Information Technology',
+  const request: StudentRequest = {
+    fullName: 'Ananya Sharma',
+    email: 'ananya@example.com',
+    course: 'Computer Science',
     age: 21
   };
+
+  const student: Student = {
+    id: 1,
+    ...request
+  };
+
+  beforeEach(() => {
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
+    });
+
+    service = TestBed.inject(StudentService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+  });
 
   it('should create the service', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should return initial student records', () => {
-    expect(service.getStudents().length).toBe(2);
+  it('should retrieve students', () => {
+
+    service.getStudents().subscribe(result => {
+      expect(result).toEqual([student]);
+    });
+
+    const req = http.expectOne(api);
+
+    expect(req.request.method).toBe('GET');
+
+    req.flush([student]);
   });
 
-  it('should add a new student', () => {
+  it('should retrieve an empty student list', () => {
 
-    const initialCount = service.getStudents().length;
+    service.getStudents().subscribe(result => {
+      expect(result.length).toBe(0);
+    });
 
-    service.addStudent(testStudent);
-
-    expect(service.getStudents().length)
-      .toBe(initialCount + 1);
-
-    expect(
-      service.getStudents().some(
-        student => student.email === testStudent.email
-      )
-    ).toBeTrue();
-
-  });
-
-  it('should generate a unique student ID', () => {
-
-    service.addStudent(testStudent);
-    service.addStudent(testStudent);
-
-    const ids = service.getStudents().map(
-      student => student.id
-    );
-
-    expect(new Set(ids).size).toBe(ids.length);
-
+    http.expectOne(api).flush([]);
   });
 
   it('should retrieve a student by ID', () => {
 
-    const student = service.getStudentById(1);
-
-    expect(student).toBeDefined();
-    expect(student?.fullName).toBe('Ananya Sharma');
-
-  });
-
-  it('should return undefined for an invalid ID', () => {
-
-    expect(service.getStudentById(999))
-      .toBeUndefined();
-
-  });
-
-  it('should update student details', () => {
-
-    const student = service.getStudentById(1)!;
-
-    service.updateStudent({
-      ...student,
-      age: 23
+    service.getStudentById(1).subscribe(result => {
+      expect(result).toEqual(student);
     });
 
-    expect(service.getStudentById(1)?.age)
-      .toBe(23);
+    const req = http.expectOne(`${api}/1`);
 
+    expect(req.request.method).toBe('GET');
+
+    req.flush(student);
+  });
+
+  it('should create a student', () => {
+
+    service.addStudent(request).subscribe(result => {
+      expect(result.id).toBe(1);
+    });
+
+    const req = http.expectOne(api);
+
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(request);
+
+    req.flush(student, {
+      status: 201,
+      statusText: 'Created'
+    });
+  });
+
+  it('should update a student', () => {
+
+    const updated = {
+      ...request,
+      age: 22
+    };
+
+    service.updateStudent(1, updated).subscribe(result => {
+      expect(result.age).toBe(22);
+    });
+
+    const req = http.expectOne(`${api}/1`);
+
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(updated);
+
+    req.flush({ id: 1, ...updated });
   });
 
   it('should delete a student', () => {
 
-    service.deleteStudent(1);
+    service.deleteStudent(1).subscribe();
 
-    expect(service.getStudentById(1))
-      .toBeUndefined();
+    const req = http.expectOne(`${api}/1`);
 
-    expect(service.getStudents().length)
-      .toBe(1);
+    expect(req.request.method).toBe('DELETE');
 
+    req.flush(null, {
+      status: 204,
+      statusText: 'No Content'
+    });
   });
 
-  it('should search students by name', () => {
+  it('should search students using query parameters', () => {
 
-    const results = service.searchStudents('Ananya');
+    service.searchStudents('Ananya').subscribe(result => {
+      expect(result.length).toBe(1);
+    });
 
-    expect(results.length).toBe(1);
-    expect(results[0].fullName).toBe('Ananya Sharma');
-
-  });
-
-  it('should search students by email', () => {
-
-    const results = service.searchStudents(
-      'rahul@example.com'
+    const req = http.expectOne(
+      request => request.url === `${api}/search`
     );
 
-    expect(results.length).toBe(1);
-    expect(results[0].fullName).toBe('Rahul Kumar');
+    expect(req.request.params.get('keyword')).toBe('Ananya');
 
+    req.flush([student]);
   });
 
-  it('should search students by course', () => {
+  it('should trim search keywords', () => {
 
-    const results = service.searchStudents(
-      'Computer Science'
+    service.searchStudents('  Ananya  ').subscribe();
+
+    const req = http.expectOne(
+      request => request.url === `${api}/search`
     );
 
-    expect(results.length).toBe(1);
+    expect(req.request.params.get('keyword')).toBe('Ananya');
 
+    req.flush([student]);
   });
 
-  it('should perform case-insensitive search', () => {
+  it('should retrieve dashboard statistics', () => {
 
-    expect(service.searchStudents('ANANYA').length)
-      .toBe(1);
+    const statistics: DashboardResponse = {
+      totalStudents: 1,
+      totalCourses: 1,
+      averageAge: 21,
+      courseDistribution: {
+        'Computer Science': 1
+      },
+      ageDistribution: {
+        '16-19': 0,
+        '20-24': 1,
+        '25+': 0
+      }
+    };
 
+    service.getDashboardStatistics().subscribe(result => {
+      expect(result).toEqual(statistics);
+    });
+
+    const req = http.expectOne(`${api}/dashboard`);
+
+    expect(req.request.method).toBe('GET');
+
+    req.flush(statistics);
   });
 
-  it('should ignore surrounding search spaces', () => {
+  it('should handle duplicate email errors', () => {
 
-    expect(service.searchStudents('  Ananya  ').length)
-      .toBe(1);
+    service.addStudent(request).subscribe({
+      next: () => fail('Expected conflict error'),
+      error: error => {
+        expect(error.status).toBe(409);
+      }
+    });
 
+    http.expectOne(api).flush(
+      { message: 'Email already exists.' },
+      {
+        status: 409,
+        statusText: 'Conflict'
+      }
+    );
   });
 
-  it('should return an empty array for no matches', () => {
+  it('should return backend validation messages', () => {
 
-    expect(service.searchStudents('xyz123'))
-      .toEqual([]);
+    const error = new HttpErrorResponse({
+      status: 400,
+      error: {
+        fieldErrors: {
+          age: 'Invalid age.'
+        }
+      }
+    });
 
+    expect(service.getErrorMessage(error))
+      .toBe('Invalid age.');
   });
 
-  it('should return all students for empty search', () => {
+  it('should handle unavailable backend', () => {
 
-    expect(service.searchStudents('').length)
-      .toBe(service.getStudents().length);
+    const error = new HttpErrorResponse({
+      status: 0
+    });
 
+    expect(service.getErrorMessage(error))
+      .toContain('Cannot connect');
   });
 
+  it('should handle missing students', () => {
+
+    const error = new HttpErrorResponse({
+      status: 404
+    });
+
+    expect(service.getErrorMessage(error))
+      .toBe('Student record not found.');
+  });
 });

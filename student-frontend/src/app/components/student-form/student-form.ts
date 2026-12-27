@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { StudentService } from '../../services/student';
+import { NotificationService } from '../../services/notification';
 
 @Component({
   selector: 'app-student-form',
@@ -20,7 +22,6 @@ export class StudentForm {
   ];
 
   student = {
-    id: 0,
     fullName: '',
     email: '',
     course: '',
@@ -28,8 +29,12 @@ export class StudentForm {
   };
 
   successMessage = '';
+  saving = false;
 
-  constructor(private studentService: StudentService) {}
+  constructor(
+    private readonly studentService: StudentService,
+    private readonly notifications: NotificationService
+  ) {}
 
   get validName(): boolean {
     return this.student.fullName.trim().length >= 3;
@@ -55,28 +60,41 @@ export class StudentForm {
       !this.validName ||
       !this.validAge ||
       !this.validCourse ||
-      this.student.age === null
+      this.student.age === null ||
+      this.saving
     ) {
       form.control.markAllAsTouched();
       return;
     }
 
+    this.successMessage = '';
+    this.saving = true;
+
     this.studentService.addStudent({
-      id: 0,
       fullName: this.student.fullName.trim(),
       email: this.student.email.trim(),
       course: this.student.course,
       age: this.student.age
+    })
+    .pipe(finalize(() => this.saving = false))
+    .subscribe({
+      next: () => {
+        this.resetForm(form);
+        this.successMessage = 'Student added successfully!';
+        this.notifications.show(this.successMessage, 'success');
+      },
+      error: error => {
+        this.notifications.show(
+          this.studentService.getErrorMessage(error),
+          'error'
+        );
+      }
     });
-
-    this.resetForm(form);
-    this.successMessage = 'Student added successfully!';
   }
 
   resetForm(form: NgForm): void {
 
     this.student = {
-      id: 0,
       fullName: '',
       email: '',
       course: '',
